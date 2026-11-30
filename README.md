@@ -21,18 +21,9 @@ The project is written in Python and uses the following libraries:
 We show how to install the required dependancies i
 ## Dataset
 
-The model uses the CIFAR-10 dataset, which contains 60,000 labelled images across 10 classes:
+The model uses the CIFAR-10 dataset, which contains 60,000 labelled 32x32 colour images across 10 classes:
 
-- Aeroplane
-- Automobile
-- Bird
-- Cat
-- Deer
-- Dog
-- Frog
-- Horse
-- Ship
-- Truck
+**Classes:** Aeroplane, Automobile, Bird, Cat, Deer, Dog, Frog, Horse, Ship, Truck
 
 The dataset is divided into three subsets:
 
