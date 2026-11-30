@@ -132,7 +132,6 @@ pip install -r requirements.txt
 ```
 
 ### 4. Run the GUI
-Because the folder name contains a space, keep the quotes around the file path:
 ```bash
 python "src/CNN classifier/main.py"
 ```
