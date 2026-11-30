@@ -18,17 +18,7 @@ The project is written in Python and uses the following libraries:
 - **NumPy** – Numerical operations and data manipulation.
 - **Matplotlib** – Visualisation of training results.
 
-You can install the required dependencies using:
-
-```bash
-pip install tensorflow numpy matplotlib
-```
-or:
-
-```bash
-pip install -r requirements.txt
-```
-(Note: The installation method may vary depending on your IDE or environment.)
+We show how to install the required dependancies i
 ## Dataset
 
 The model uses the CIFAR-10 dataset, which contains 60,000 labelled images across 10 classes:
@@ -121,7 +111,28 @@ We run the project using CNN.py
 (If you don't have a good GPU, we recommend you use google Colab, and run our Train.ipynb file. This way you can re-run the cell 2 without having to re import the Cifar 10 database which is dealt with in cell 1)
 
 ### Running our CNN image detection
-1. Open CNN.py
-2. If you have trained your own model, replace official_cnn.keras with your own my_cnn.keras
-3. Input any image included in the cifar 10 image classes, (preferably a square image)
-4. View the generated image label and the confidence.
+### 1. Clone the repository
+```bash
+git clone https://github.com/Code-318/Machine-Learning-CIFAR-10-EMC.git
+cd Machine-Learning-CIFAR-10-EMC
+```
+
+### 2. Create a virtual environment (Recommended)
+```bash
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the GUI
+Because the folder name contains a space, keep the quotes around the file path:
+```bash
+python "src/CNN classifier/main.py"
+```
