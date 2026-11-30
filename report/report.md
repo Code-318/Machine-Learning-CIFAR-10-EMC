@@ -35,14 +35,12 @@ Weights and biases are the trainable parameters of a neural network. They are ad
 
 **Biases** provide an additional adjustable value that shifts the neuron's output independently of its inputs.
 
-Initially, weights are assigned values using a weight initialisation method. During training, these parameters are repeatedly updated through optimisation.
-
+Initially, weights are assigned values using a weight initialisation method. During training, these parameters are repeatedly updated through optimisation.<br>
 The ultimate aim is to find parameter values that minimise the network's loss function.
 
 ### 3. Activation Functions
 
-Activation functions transform the output of a neuron before it is passed to the next layers.
-
+Activation functions transform the output of a neuron before it is passed to the next layers.<br>
 Their purpose is to introduce non-linearity into the network. Without non-linear activation functions, a network consisting of multiple linear layers would behave like a single linear transformation, limiting the complexity of patterns the network could learn.
 
 One commonly used activation function is the Rectified Linear Unit (ReLU):
@@ -64,16 +62,92 @@ For our project, the input consists of a 32 × 32 RGB image, which is processed 
 ### 5. Loss Functions
 
 A loss function measures how different a model's predictions are from the correct target values.
-
 The objective of training is to minimise this loss, allowing the network to produce accurate predictions.
-
-For this project, we used Sparse Categorical Crossentropy:
+<br>For this project, we used Sparse Categorical Crossentropy:
 
 $L=-\log(p_{\text{correct}})$
 
 Where $p_{\text{correct}}$ represents the predicted probability assigned to the correct class.
 
 A high loss indicates that the model has assigned a relatively low probability to the target, whereas a low loss indicates that the prediction assigned high probability to the target.
+
+### 6. Gradients
+
+A gradient measures how much a function changes with respect to a particular variable.
+In neural networks, gradients describe how the loss changes when individual weights are adjusted.
+For a weight (w), its gradient is represented by:
+
+$\frac{\partial L}{\partial w}$
+
+This derivative indicates both the direction and rate at which the loss changes with respect to said weight.
+
+A positive gradient indicates that increasing the weight increases the loss.<br>
+A negative gradient indicates that increasing the weight decreases the loss.<br>
+A gradient close to zero indicates that small changes to the weight have little effect on the loss.
+
+Gradients are important because they provide the information required to determine how the network's weights should be adjusted during training.
+
+### 7. Backpropagation
+
+Backpropagation is the algorithm used to calculate gradients throughout a neural network.
+
+After forward propagation produces a prediction, the loss function calculates the prediction error.<br>Backpropagation then works backwards through the network, applying the chain rule to calculate how the loss was effected by each trainable parameter.
+
+The chain rule allows gradients to be calculated across multiple interconnected operations by multiplying their individual derivatives.<br>
+This is particularly important in deep neural networks, where gradients must travel through many layers.
+
+The resulting gradients are passed to an optimiser in our case Adam, which uses them to update the network's parameters.
+
+### 8. Optimisation
+
+Optimisation is the process of adjusting a neural network's trainable parameters to minimise its loss function. <br>
+One fundamental optimisation algorithm is gradient descent. It updates weights in the opposite direction to their gradients:
+
+$w_{\text{new}}=w_{\text{old}}-\alpha\frac{\partial L}{\partial w}$
+
+Where:
+
+- $w_{\text{new}}$ is the updated weight.
+- $w_{\text{old}}$ is the previous weight.
+- $\alpha$ is the learning rate.
+- $\frac{\partial L}{\partial w}$ is the gradient.
+
+The learning rate controls the size of each update. If it is too small, training may progress slowly. If it is too large, updates may overshoot useful parameter values, causing unstable training.
+
+More advanced optimisers, such as Adam, improve upon basic gradient descent by adapting updates using information from previous gradients.
+
+### 9. Epochs and Batches
+
+Training data is generally processed in smaller groups called batches rather than being passed through the entire network simultaneously.
+<br>
+A batch is a subset of the training dataset processed together during a training step. After processing a batch, the optimiser updates the model's weights.
+
+An epoch represents one complete pass through the entire training dataset.
+<br>
+For example, this project uses:
+
+45,000 training images.
+<br>
+A batch size of 64.
+<br>
+60 training epochs.
+
+This means the model processes the training dataset in approximately 704 batches per epoch, resulting in approximately 42,240 weight-update steps across 60 epochs.
+
+Repeatedly exposing the network to the training dataset allows it to gradually adjust its parameters and improve its predictions.
+
+### 10. The Complete Training Process
+
+The concepts described above compile to form the neural network training cycle:
+
+- Input: A batch of training images and their corresponding labels are supplied to the network.
+- Forward propagation: The network processes the images and generates predictions.
+- Loss calculation: The loss function measures the difference between the predictions and the correct labels.
+- Backpropagation: Gradients are calculated using the chain rule.
+- Optimisation: The optimiser uses these gradients to update the network's weights.
+- Iteration: The process repeats for subsequent batches until an epoch is completed.
+
+This cycle is repeated over multiple epochs, allowing the network to learn increasingly useful representations of the training data.
 
 ## Dataset
 
