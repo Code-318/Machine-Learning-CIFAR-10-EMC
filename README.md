@@ -56,34 +56,6 @@ Pixel values are normalised to the range 0–1 by dividing by 255 to allow for s
 
 Data augmentation is applied during training using random horizontal and vertical flips, translations and rotations. This introduces variation/augmentation into the training images and reduces overfitting. (where the model memorises exact pixel values rather than patterns.)
 
-## Model Architecture
-
-The model uses a custom ResNet-style architecture consisting of six residual blocks arranged into three stages.
-
-Each residual block contains:
-
-1. A 3 × 3 convolutional layer.
-2. Batch normalisation.
-3. ReLU activation.
-4. A second 3 × 3 convolutional layer.
-5. Batch normalisation.
-6. A residual connection that adds the original input to the processed output.
-7. A final ReLU activation.
-
-### Structure of Network
-
-| Stage | Residual blocks | Filters | Output resolution |
-|---|---:|---:|---:|
-| Initial | 2 | 64 | 32 × 32 |
-| Second | 2 | 128 | 16 × 16 |
-| Third | 2 | 256 | 8 × 8 |
-
-Max pooling is applied after each stage to reduce spatial dimensions.
-
-Dropout is also applied after each stage to help prevent overfitting. The dropout rates increase from 0.1 to 0.2 to 0.3.
-
-Finally, Global Average Pooling reduces the feature maps to a single vector, which is passed into a Dense layer containing 10 outputs, one for each Cifar-10 class.
-
 ## Training Configuration
 
 The model is trained using the following configuration:

@@ -4,8 +4,135 @@
 
 This project aims to create a convolutional neural network (CNN) which is capable of categorising images by content from the CIFAR-10 dataset. There are 10 categories, containing images of objects such as modes of transport and animals. By processing the images through the layers of the neural network, the model is able to calculate a set of weights, representing how likely an image from CIFAR-10 is to be any of the 10 categories.
 
-We were given this task 
+We were given this task by 
 
 // DO RESULTS FOR DIFFERENT OPTIMISERS AND ACTIVATION FUNCTIONS
 // DO RESULTS THAT SHOWCASE EACH OF THE OPTIMISATIONS/PROBLEMS (UNDER/OVERFITTING)
 // Make some challenges and omprovements
+
+## Fundamentals
+Before we dive into our model, it is important to understand the fundamental principles of how neural networks operate and learn. If you are already confident in your knowledge on neural networks, feel free to skip this section.
+
+### 1. Neurons
+A neuron is a fundamental computational unit within a neural network. It receives input/s, performs an operation and returns an output.
+
+Each input is multiplied by a given weight, with a bias added to the result. The weighted inputs are then passed through an activation function. Mathematically, a neuron can be represented as:
+
+$z = \sum_{i=1}^{n} w_i x_i + b$
+
+$a = f(z)$
+
+- $x_i$ represents an input value.
+- $w_i$ represents the weight associated with that input.
+- $b$ represents the bias.
+- $f$ represents the activation function.
+- $a$ represents the neuron's output.
+
+### 2. Weights and Biases
+Weights and biases are the trainable parameters of a neural network. They are adjusted during training to improve the network's predictions.
+
+**Weights** determine the influence that individual inputs have on a neuron's output. A larger positive weight increases an input's contribution, and a negative weight decreases it.
+
+**Biases** provide an additional adjustable value that shifts the neuron's output independently of its inputs.
+
+Initially, weights are assigned values using a weight initialisation method. During training, these parameters are repeatedly updated through optimisation.
+
+The ultimate aim is to find parameter values that minimise the network's loss function.
+
+### 3. Activation Functions
+
+Activation functions transform the output of a neuron before it is passed to the next layers.
+
+Their purpose is to introduce non-linearity into the network. Without non-linear activation functions, a network consisting of multiple linear layers would behave like a single linear transformation, limiting the complexity of patterns the network could learn.
+
+One commonly used activation function is the Rectified Linear Unit (ReLU):
+
+$f(x)=\max(0,x)$
+
+ReLU outputs zero for negative inputs and returns the original value for positive inputs.
+
+It is widely used in CNNs despite its simplicity, because it is computationally not expensive and helps reduce the vanishing gradient problem associated with activation functions such as sigmoid.
+
+### 4. Forward Propagation
+
+Forward propagation is the process through which input data travels through a neural network to produce a prediction.
+
+In an image classification task, the network receives an image as its input. Each layer processes the information and passes its output to the next layer until the final classification layer produces a set of predictions.
+
+For our project, the input consists of a 32 × 32 RGB image, which is processed by successive convolutional and residual layers before producing ten output values corresponding to the CIFAR-10 classes.
+
+### 5. Loss Functions
+
+A loss function measures how different a model's predictions are from the correct target values.
+
+The objective of training is to minimise this loss, allowing the network to produce accurate predictions.
+
+For this project, we used Sparse Categorical Crossentropy:
+
+$L=-\log(p_{\text{correct}})$
+
+Where $p_{\text{correct}}$ represents the predicted probability assigned to the correct class.
+
+A high loss indicates that the model has assigned a relatively low probability to the target, whereas a low loss indicates that the prediction assigned high probability to the target.
+
+## Dataset
+
+Our model uses the CIFAR-10 dataset, which contains 60,000 labelled images across 10 classes:
+
+- Aeroplane
+- Automobile
+- Bird
+- Cat
+- Deer
+- Dog
+- Frog
+- Horse
+- Ship
+- Truck
+
+The dataset is divided into three subsets:
+
+| Subset | Number of images | Reason |
+|---:|:---:|:---:|
+| Training | 45,000 | To train with |
+| Validation | 5,000 | Test each Epoch |
+| Testing | 10,000 | Final test |
+
+Pixel values are normalised to the range 0–1 by dividing by 255 to allow for smooth steady adjustments in weight.
+
+## Model Architecture
+
+The model uses a Convolutional Neural Network with residual blocks.
+
+Each residual block contains:
+- Two 3 × 3 convolutional layers.
+- Batch Normalisation.
+- ReLU activation functions.
+- A shortcut connection that adds the original input to the block's output.
+
+When the number of channels changes, a 1 × 1 convolution is used to make the shortcut compatible with the main path.
+
+The general structure contains three main stages:
+
+| Stage | Filters | Spatial dimensions |
+|---|---:|---:|
+| 1 | 64 | 32 × 32 |
+| 2 | 128 | 16 × 16 |
+| 3 | 256 | 8 × 8 |
+
+Max pooling reduces the spatial dimensions between stages.
+
+Global Average Pooling is then used before the final Dense layer, which produces 10 output values corresponding to the 10 classes.
+
+## Data Augmentation and Regularisation
+
+Data augmentation was used to increase the variety of training examples. This prevents overfitting, the process in which the CNN memorises specific pixel values rather than trends and patterns. Overfitting results in the training accuracy increasing drastically and the validation/testing accuracy both declining.
+
+The model applies 3 augmentations each epoch:
+- Random horizontal and vertical flipping.
+- Random translation.
+- Random rotation.
+
+Dropout was also used, with rates increasing from 0.1 to 0.3 across the network. This is a regularisation technique that randomly turns off a fraction of neurons or feature maps during training.
+
+We also used some weight decay to help reduce overfitting. This slightly reduces all of the weights every training step to prevent the weights from hyperfixating on useless training noise.
