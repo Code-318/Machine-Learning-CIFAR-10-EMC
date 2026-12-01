@@ -27,6 +27,7 @@ $a = f(z)$
 - $b$ represents the bias.
 - $f$ represents the activation function.
 - $a$ represents the neuron's output.
+- $z$ represents the output of the neuron before the activation function
 
 ### 2. Weights and Biases
 Weights and biases are the trainable parameters of a neural network. They are adjusted during training to improve the network's predictions.
